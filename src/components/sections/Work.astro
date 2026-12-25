@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import { COPY, type Locale } from '../../data/site';
+import { PROJECTS } from '../../data/projects';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = COPY[lang].work;
+---
+
+<section class="section work theme-dark" id="work" aria-labelledby="work-title">
+  <div class="work__ambient" aria-hidden="true"></div>
+  <div class="container">
+    <div class="work__head">
+      <div>
+        <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+        <h2 class="section-title" id="work-title" data-reveal>{t.title}</h2>
+      </div>
+      <p class="work__intro" data-reveal style="--reveal-delay:100ms">{t.intro}</p>
+    </div>
+  </div>
+  <div class="deck" data-project-deck role="group" aria-label={t.listLabel}>
+    {/* проекты чередуются с местами под будущие работы, без повторов */}
+    {[PROJECTS[0], null, PROJECTS[1], null, PROJECTS[2], null, null].map((project) => project ? (
+      <button class="slide" type="button" data-slide data-title={project.title} data-href={project.href}
+        aria-label={`${t.openAria}: ${project.title}`}>
+        <Image src={project.cover} alt={t.projects[project.slug].alt} widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 520px, 70vw" format="webp" draggable="false" />
+        <span class="slide__info">{project.title}<small>{t.projects[project.slug].category}</small></span>
+      </button>
+    ) : (
+      <div class="slide slide--soon" data-slide>{lang === 'ru' ? 'Скоро' : 'Soon'}</div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .work {
+    position: relative;
+    overflow: clip;
+    padding-bottom: clamp(84px, 9vw, 150px);
+    background:
+      radial-gradient(48% 44% at 78% 28%, rgba(101, 72, 255, 0.24), transparent 72%),
+      radial-gradient(42% 36% at 12% 90%, rgba(138, 115, 255, 0.1), transparent 74%),
+      linear-gradient(180deg, #070a18 0%, #080b1c 55%, #0a0b20 100%);
+    color: var(--text-on-dark);
+    isolation: isolate;
+  }
+
+  .work__ambient {
+    position: absolute;
+    z-index: -1;
+    top: 14%;
+    left: 50%;
+    width: min(80vw, 1040px);
+    aspect-ratio: 1.35;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(101, 72, 255, 0.16), transparent 68%);
+    pointer-events: none;
+    transform: translateX(-28%);
+  }
+
+  .work__head {
+    display: grid;
+    align-items: end;
+    column-gap: clamp(28px, 5vw, 80px);
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 23rem);
+    margin-bottom: clamp(44px, 6vw, 78px);
+  }
+
+  .work__intro {
+    padding-bottom: 0.45rem;
+    color: var(--text-on-dark-muted);
+    font-size: clamp(1rem, 0.95rem + 0.24vw, 1.15rem);
+    line-height: 1.55;
+  }
+
+  .deck { position: relative; height: clamp(380px, 62vw, 760px); overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+  .deck.is-dragging { cursor: grabbing; }
+  .slide { position: absolute; top: 50%; left: 50%; width: clamp(230px, 38vw, 560px); aspect-ratio: 1900 / 1319; padding: 0; overflow: hidden;
+    border: 1px solid rgba(222, 214, 255, 0.4); background: #0d1024; color: var(--white); font: inherit; cursor: pointer;
+    box-shadow: 6px 4px 0 rgba(207, 197, 255, 0.18), 0 30px 70px rgba(1, 3, 13, 0.55); will-change: transform, opacity; }
+  .slide :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+  .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.2), transparent 35%, rgba(101, 72, 255, 0.18)); pointer-events: none; }
+  .slide--soon { display: grid; place-content: start end; padding: 6% 8%; cursor: grab; font-family: var(--font-display); font-size: clamp(1.6rem, 3.5vw, 3rem); font-weight: 700; color: var(--lavender); background: linear-gradient(145deg, #171a38, #0b0d20); }
+  .slide__info { position: absolute; z-index: 1; left: 12px; bottom: 12px; display: grid; padding: 10px 14px; text-align: left; font-family: var(--font-hero);
+    background: rgba(7, 10, 24, 0.7); backdrop-filter: blur(14px); border-radius: 8px; opacity: 0; transition: opacity 0.3s; }
+  .slide__info small { color: var(--lavender); font-size: 0.7rem; }
+  .slide:is(:hover, :focus-visible) .slide__info { opacity: 1; }
+  @media (max-width: 1040px) { .work__head { grid-template-columns: minmax(0, 1fr); row-gap: 22px; } }
+</style>
+
+<script>
+  import { initProjectDeck } from '../../scripts/project-deck';
+  initProjectDeck();
+</script>

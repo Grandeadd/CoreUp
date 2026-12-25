@@ -1,0 +1,260 @@
+---
+import { COPY, type Locale } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = COPY[lang].services;
+---
+
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services__head">
+      <div>
+        <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+        <h2 class="section-title" id="services-title" data-reveal>{t.title}</h2>
+      </div>
+      <p class="services__intro" data-reveal style="--reveal-delay:100ms">{t.intro}</p>
+    </div>
+
+    <div class="services__list">
+      {
+        t.items.map((service, index) => (
+          <a
+            class="service-row"
+            href="#contact"
+            data-service={service.id}
+            data-reveal
+            style={`--reveal-delay:${index * 55}ms`}
+          >
+            <span class="service-row__tag">{service.tag}</span>
+            <span class="service-row__title">{service.title}</span>
+            <span class="service-row__desc">{service.description}</span>
+            <span class="service-row__action">
+              <span class="service-row__action-label">{service.action}</span>
+              <span class="service-row__arrow">
+                <Icon name="arrowUpRight" size={19} />
+              </span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    overflow: clip;
+    border-top: 1px solid rgba(17, 19, 38, 0.07);
+    background:
+      radial-gradient(55% 58% at 91% 8%, rgba(255, 255, 255, 0.68), transparent 70%),
+      linear-gradient(180deg, #ede8fb 0%, #e8e3f8 100%);
+    color: var(--ink);
+  }
+
+  .services__head {
+    display: grid;
+    align-items: end;
+    column-gap: clamp(28px, 5vw, 80px);
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 23rem);
+    margin-bottom: clamp(42px, 6vw, 74px);
+  }
+
+  .services__intro {
+    padding-bottom: 0.45rem;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 0.95rem + 0.24vw, 1.16rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .services__list {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .service-row {
+    display: grid;
+    align-items: center;
+    column-gap: clamp(14px, 2.4vw, 38px);
+    grid-template-columns: minmax(3.6rem, 0.45fr) minmax(12rem, 1.5fr) minmax(15rem, 1.6fr) auto;
+    margin-inline: calc(clamp(14px, 1.8vw, 26px) * -1);
+    padding: clamp(24px, 2.8vw, 36px) clamp(14px, 1.8vw, 26px);
+    border-top: 1px solid var(--line-strong);
+    border-radius: 18px;
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .service-row:hover,
+  .service-row:focus-visible {
+    border-color: transparent;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 1px 0 var(--line),
+      0 22px 50px rgba(35, 30, 94, 0.07);
+  }
+
+  .service-row__tag {
+    color: var(--violet);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .service-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.36rem, 1.02rem + 1.35vw, 2.45rem);
+    font-weight: 550;
+    letter-spacing: -0.05em;
+    line-height: 1.16;
+    text-wrap: balance;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .service-row:hover .service-row__title {
+    transform: translateX(5px);
+  }
+
+  .service-row__desc {
+    color: var(--ink-soft);
+    font-size: clamp(0.95rem, 0.91rem + 0.18vw, 1.08rem);
+    line-height: 1.5;
+  }
+
+  .service-row__action {
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    gap: 14px;
+  }
+
+  .service-row__action-label {
+    max-width: 11.5rem;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    font-weight: 550;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    text-align: right;
+    transition: color var(--dur-base) ease;
+  }
+
+  .service-row__arrow {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    color: var(--ink);
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out);
+  }
+
+  .service-row:hover .service-row__arrow,
+  .service-row:focus-visible .service-row__arrow {
+    border-color: var(--violet);
+    background: var(--violet);
+    color: var(--white);
+  }
+
+  .service-row:hover .service-row__action-label,
+  .service-row:focus-visible .service-row__action-label {
+    color: var(--ink);
+  }
+
+  @media (max-width: 990px) {
+    .services__head {
+      align-items: start;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 22px;
+    }
+
+    .services__intro {
+      max-width: 32rem;
+      padding-bottom: 0;
+    }
+
+    .service-row {
+      align-items: start;
+      column-gap: 16px;
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+      row-gap: 10px;
+    }
+
+    .service-row__tag {
+      padding-top: 0.48em;
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .service-row__title {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .service-row__desc {
+      max-width: 34rem;
+      grid-column: 2 / -1;
+      grid-row: 2;
+    }
+
+    .service-row__action {
+      align-self: start;
+      gap: 10px;
+      margin-top: 1px;
+      grid-column: 2 / -1;
+      grid-row: 3;
+      justify-self: start;
+    }
+
+    .service-row__action-label {
+      max-width: none;
+      color: var(--ink);
+      font-size: 0.8rem;
+      text-align: left;
+    }
+
+    .service-row__arrow {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .service-row {
+      column-gap: 11px;
+      grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+      margin-inline: -10px;
+      padding: 22px 10px;
+    }
+
+    .service-row__tag {
+      font-size: 0.59rem;
+    }
+
+    .service-row__title {
+      font-size: clamp(1.38rem, 6vw, 2rem);
+    }
+
+    .service-row__desc {
+      padding-bottom: 2px;
+      font-size: 0.94rem;
+    }
+
+    .service-row__arrow {
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>

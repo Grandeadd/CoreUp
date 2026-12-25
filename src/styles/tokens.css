@@ -1,0 +1,50 @@
+:root {
+  /* CoreUp colour system */
+  --paper: #f3f0e9;
+  --paper-soft: #fbfaf6;
+  --white: #ffffff;
+  --navy: #070a18;
+  --navy-soft: #0c1026;
+  --indigo: #20215a;
+  --violet: #6548ff;
+  --violet-bright: #8a73ff;
+  --lavender: #cfc5ff;
+  --lavender-soft: #e9e3ff;
+  --ink: #111326;
+  --ink-soft: #56596e;
+  --line: rgba(17, 19, 38, 0.14);
+  --line-strong: rgba(17, 19, 38, 0.24);
+  --line-dark: rgba(244, 242, 255, 0.16);
+  --text-on-dark: #f7f5ff;
+  --text-on-dark-muted: rgba(247, 245, 255, 0.62);
+
+  /* Typography */
+  --font-display: 'Unbounded', 'Arial Black', sans-serif;
+  --font-hero: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Onest', 'Trebuchet MS', sans-serif;
+  --font-brand: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* Layout */
+  --container: 1440px;
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --section-y: clamp(88px, 10vw, 164px);
+  --header-h: 82px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 34px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.72, 0.2, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 700ms;
+
+  /* Layers */
+  --z-header: 50;
+  --z-call: 60;
+  --z-menu: 70;
+  --z-viewer: 100;
+}

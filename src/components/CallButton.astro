@@ -1,0 +1,85 @@
+---
+import { CONTACTS, type Locale } from '../data/site';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const label =
+  lang === 'ru'
+    ? `Позвонить: ${CONTACTS.phoneDisplay}`
+    : `Call: ${CONTACTS.phoneDisplay}`;
+---
+
+<a class="call-fab" href={CONTACTS.phoneHref} aria-label={label}>
+  <Icon name="phone" size={22} />
+  <span>{lang === 'ru' ? 'Позвонить' : 'Call'}</span>
+</a>
+
+<style>
+  .call-fab {
+    position: fixed;
+    z-index: var(--z-call);
+    right: clamp(14px, 2vw, 26px);
+    bottom: max(18px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 180px;
+    height: 56px;
+    padding: 0 24px;
+    font-family: var(--font-hero);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(207, 197, 255, 0.32);
+    border-radius: 12px;
+    background: rgba(7, 10, 24, 0.86);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+    color: var(--white);
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      opacity var(--dur-fast) ease,
+      visibility var(--dur-fast) ease;
+  }
+
+  .call-fab:hover {
+    border-color: var(--lavender);
+    background: var(--violet);
+  }
+
+  .call-fab:active {
+    transform: translateY(1px);
+  }
+
+  .call-fab:focus-visible {
+    outline-offset: 3px;
+  }
+
+  body.menu-open .call-fab,
+  body.viewer-open .call-fab {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (max-width: 620px) {
+    .call-fab {
+      right: 14px;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      min-width: 150px;
+      height: 50px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .call-fab {
+      transition: none;
+    }
+  }
+</style>

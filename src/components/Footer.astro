@@ -1,0 +1,205 @@
+---
+import { COPY, type Locale } from '../data/site';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = COPY[lang];
+const nextLang = lang === 'ru' ? 'en' : 'ru';
+const langHref = nextLang === 'ru' ? '/' : '/en/';
+const year = 2026;
+const links = [
+  { href: '#about', label: t.nav.about },
+  { href: '#services', label: t.nav.services },
+  { href: '#work', label: t.nav.work },
+  { href: '#contact', label: t.nav.contact },
+];
+---
+
+<footer class="site-footer theme-dark">
+  <div class="container">
+    <div class="site-footer__top">
+      <a href="#top" class="footer-wordmark" aria-label={t.nav.home}>
+        <span>Core</span><span class="footer-wordmark__up">Up</span>
+      </a>
+      <p class="site-footer__note">{t.footer.note}</p>
+      <a href="#top" class="site-footer__up">
+        <span>{t.footer.top}</span>
+        <Icon name="arrowUpRight" size={18} />
+      </a>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">© {year} CoreUp</p>
+      <nav class="site-footer__nav" aria-label={t.nav.footerNav}>
+        {
+          links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))
+        }
+      </nav>
+      <a
+        class="footer-lang"
+        href={langHref}
+        hreflang={nextLang}
+        lang={nextLang}
+      >
+        <span>{t.nav.switchLangLabel}</span>
+        <span class="visually-hidden">{t.nav.switchLang}</span>
+      </a>
+    </div>
+
+    <p class="site-footer__mega" aria-hidden="true">CoreUp</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(54px, 7vw, 92px);
+    border-top: 1px solid rgba(247, 245, 255, 0.08);
+    background:
+      radial-gradient(48% 75% at 90% 12%, rgba(101, 72, 255, 0.19), transparent 72%),
+      var(--navy);
+  }
+
+  .site-footer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: clamp(30px, 4vw, 48px);
+  }
+
+  .footer-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 1;
+  }
+
+  .footer-wordmark__up {
+    color: var(--lavender);
+  }
+
+  .site-footer__note {
+    color: var(--text-on-dark-muted);
+    font-size: 0.92rem;
+  }
+
+  .site-footer__up {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .site-footer__up:hover {
+    color: var(--lavender);
+  }
+
+  .site-footer__up svg {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .site-footer__up:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding-block: 20px;
+    border-top: 1px solid rgba(247, 245, 255, 0.14);
+    color: var(--text-on-dark-muted);
+    font-size: 0.8rem;
+  }
+
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    color: rgba(247, 245, 255, 0.78);
+  }
+
+  .site-footer__nav a {
+    transition: color var(--dur-fast) ease;
+  }
+
+  .site-footer__nav a:hover {
+    color: var(--white);
+  }
+
+  .footer-lang {
+    display: inline-grid;
+    min-width: 38px;
+    min-height: 34px;
+    place-items: center;
+    border: 1px solid rgba(247, 245, 255, 0.2);
+    border-radius: 8px;
+    color: var(--text-on-dark);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+
+  .footer-lang:hover {
+    background: var(--lavender);
+    color: var(--navy);
+  }
+
+  .site-footer__mega {
+    height: 0.77em;
+    margin-top: clamp(36px, 5vw, 72px);
+    color: transparent;
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 20.5vw, 19rem);
+    font-weight: 700;
+    letter-spacing: -0.095em;
+    line-height: 0.82;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-text-stroke: 1px rgba(207, 197, 255, 0.22);
+  }
+
+  @media (max-width: 760px) {
+    .site-footer__top {
+      flex-wrap: wrap;
+    }
+
+    .site-footer__note {
+      order: 3;
+      width: 100%;
+      font-size: 0.85rem;
+    }
+
+    .site-footer__bottom {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .site-footer__nav {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Services from '../components/sections/Services.astro';
+import Work from '../components/sections/Work.astro';
+import ProjectViewer from '../components/ProjectViewer.astro';
+import Contact from '../components/sections/Contact.astro';
+import { COPY } from '../data/site';
+
+const t = COPY.ru;
+---
+
+<BaseLayout
+  lang="ru"
+  title={t.meta.title}
+  description={t.meta.description}
+  canonicalPath="/"
+  ogLocale={t.meta.ogLocale}
+>
+  <Hero lang="ru" />
+  <About lang="ru" />
+  <Services lang="ru" />
+  <Work lang="ru" />
+  <Contact lang="ru" />
+  <ProjectViewer lang="ru" />
+</BaseLayout>

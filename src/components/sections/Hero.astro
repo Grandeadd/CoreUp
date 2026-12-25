@@ -1,0 +1,417 @@
+---
+import { Image } from 'astro:assets';
+import { COPY, type Locale } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import heroBackground from '../../assets/hero/mountains-loop.jpg';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = COPY[lang].hero;
+---
+
+<section class="hero theme-dark" id="hero" aria-labelledby="hero-title">
+  <div class="hero__backdrop">
+    <div class="hero__track" data-mountains>
+      {[0, 1, 2].map((i) => (
+        <div class="hero__tile">
+    <Image
+      class="hero__background"
+      src={heroBackground}
+      alt={i === 0 ? t.backgroundAlt : ''}
+      widths={[640, 960, 1200]}
+      sizes="(min-width: 1080px) 78vw, 100vw"
+      format="webp"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+        </div>
+      ))}
+    </div>
+    <div class="hero__fog" aria-hidden="true"></div>
+  </div>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__rules" aria-hidden="true">
+    <div class="container">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow">{t.eyebrow}</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__brand">Core<span class="hero__up">Up</span></span>
+        <span class="hero__sub">{t.title}</span>
+      </h1>
+      <div class="hero__actions">
+        <a class="btn btn--violet" href="#contact">
+          <span>{t.primary}</span>
+          <Icon name="arrowUpRight" size={18} />
+        </a>
+        <a class="btn btn--outline-light" href="#work">
+          <span>{t.secondary}</span>
+          <Icon name="arrowDown" size={17} />
+        </a>
+      </div>
+    </div>
+
+    <dl class="hero__facts">
+      {
+        t.facts.map((fact) => (
+          <div class="hero__fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    min-height: 100svh;
+    padding-top: var(--header-h);
+    background: var(--navy);
+    color: var(--text-on-dark);
+    isolation: isolate;
+  }
+
+  .hero__backdrop {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero__background {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 46%;
+    opacity: 0.76;
+    filter: saturate(0.42) contrast(1.04);
+    animation: heroBackdrop 1.5s var(--ease-out) both;
+  }
+
+  .hero__veil {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background:
+      radial-gradient(52% 62% at 78% 38%, rgba(101, 72, 255, 0.24), transparent 72%),
+      linear-gradient(
+        90deg,
+        #070a18 0%,
+        rgba(7, 10, 24, 0.95) 22%,
+        rgba(7, 10, 24, 0.73) 46%,
+        rgba(7, 10, 24, 0.3) 72%,
+        rgba(7, 10, 24, 0.42) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(7, 10, 24, 0.2) 0%,
+        rgba(7, 10, 24, 0.02) 34%,
+        rgba(7, 10, 24, 0.48) 76%,
+        rgba(7, 10, 24, 0.94) 100%
+      );
+    pointer-events: none;
+  }
+
+  .hero__rules {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%);
+  }
+
+  .hero__rules .container {
+    display: grid;
+    height: 100%;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(14px, 1.7vw, 28px);
+  }
+
+  .hero__rules span {
+    height: 100%;
+    border-left: 1px solid rgba(247, 245, 255, 0.05);
+  }
+
+  .hero__rules span:last-child {
+    border-right: 1px solid rgba(247, 245, 255, 0.05);
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    min-height: calc(100svh - var(--header-h));
+    flex-direction: column;
+    padding-top: clamp(46px, 8.3vh, 104px);
+    padding-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .hero__copy {
+    min-width: 0;
+    padding-bottom: clamp(44px, 7vh, 86px);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: clamp(26px, 4.6vh, 48px);
+    color: var(--lavender);
+    font-family: var(--font-hero);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+  }
+
+  .hero__eyebrow::before {
+    width: 24px;
+  }
+
+  .hero__title {
+    max-width: 15.5em;
+    margin: 0;
+    color: var(--white);
+    font-family: var(--font-hero);
+    font-size: clamp(2.25rem, 5.8vw, 5.9rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
+    animation: heroTitleIn 1.05s var(--ease-spring) 0.08s both;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: clamp(30px, 4vw, 48px);
+    animation: heroFade 0.9s var(--ease-out) 0.36s both;
+  }
+
+  .hero__facts {
+    display: grid;
+    align-self: flex-start;
+    width: min(100%, 34rem);
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(247, 245, 255, 0.18);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    animation: heroFade 0.9s var(--ease-out) 0.5s both;
+  }
+
+  .hero__fact {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hero__fact + .hero__fact {
+    padding-left: clamp(18px, 2.6vw, 38px);
+    border-left: 1px solid rgba(247, 245, 255, 0.14);
+  }
+
+  .hero__fact dt {
+    order: 2;
+    color: var(--text-on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.085em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .hero__fact dd {
+    margin: 0;
+    color: var(--text-on-dark);
+    font-family: var(--font-hero);
+    font-size: clamp(1.35rem, 1.85vw, 1.8rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  @keyframes heroTitleIn {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes heroBackdrop {
+    from {
+      opacity: 0;
+      transform: scale(1.025);
+    }
+    to {
+      opacity: 0.76;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes heroFade {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero__inner {
+      min-height: 0;
+      padding-top: clamp(38px, 7vh, 68px);
+    }
+
+    .hero__title {
+      max-width: 17em;
+      font-size: clamp(2.25rem, 6.4vw, 4.4rem);
+    }
+
+    .hero__copy {
+      padding-bottom: 0;
+    }
+
+    .hero__background {
+      object-position: 60% 45%;
+      opacity: 0.62;
+    }
+
+    .hero__veil {
+      background:
+        radial-gradient(60% 50% at 74% 35%, rgba(101, 72, 255, 0.18), transparent 72%),
+        linear-gradient(
+          180deg,
+          rgba(7, 10, 24, 0.58) 0%,
+          rgba(7, 10, 24, 0.7) 40%,
+          rgba(7, 10, 24, 0.82) 76%,
+          #070a18 100%
+        );
+    }
+
+    .hero__facts {
+      margin-top: clamp(44px, 8vh, 74px);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .hero__inner {
+      padding-top: clamp(28px, 5.5vh, 48px);
+    }
+
+    .hero__eyebrow {
+      margin-bottom: 22px;
+      font-size: 0.64rem;
+    }
+
+    .hero__title {
+      max-width: none;
+      font-size: clamp(2.05rem, 8.7vw, 3.45rem);
+      letter-spacing: -0.03em;
+      line-height: 0.97;
+    }
+
+    .hero__actions {
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .hero__actions .btn {
+      min-height: 48px;
+      padding-inline: 17px;
+      font-size: 0.84rem;
+    }
+
+    .hero__facts {
+      width: 100%;
+      margin-top: 38px;
+      padding-top: 16px;
+    }
+
+    .hero__fact dd {
+      font-size: 1.24rem;
+    }
+
+    .hero__fact dt {
+      font-size: 0.55rem;
+      letter-spacing: 0.055em;
+    }
+
+    .hero__background {
+      object-position: 64% 46%;
+      opacity: 0.55;
+    }
+  }
+
+  @media (max-width: 370px) {
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__background,
+    .hero__title,
+    .hero__actions,
+    .hero__facts {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero__background {
+      opacity: 0.7;
+    }
+  }
+
+  .hero__brand,
+  .hero__sub { display: block; }
+  .hero__brand { font-family: var(--font-brand); font-size: clamp(3.4rem, 12vw, 9rem); line-height: 1; text-transform: none; letter-spacing: -0.04em; }
+  .hero__sub { margin-top: 0.8em; max-width: 34ch; font-size: clamp(0.92rem, 1.7vw, 1.38rem); line-height: 1.35; letter-spacing: 0; }
+
+  .hero__up { color: #a996ff; }
+
+  /* бесконечные горы: края картинки заранее сведены, поэтому стыка нет */
+  .hero__fog { position: absolute; inset: 30% -50% 0; filter: blur(30px); animation: fog 26s ease-in-out infinite alternate;
+    background: radial-gradient(22% 30% at 25% 55%, rgba(210, 204, 255, 0.34), transparent 70%),
+      radial-gradient(28% 24% at 55% 40%, rgba(170, 155, 255, 0.28), transparent 70%),
+      radial-gradient(20% 32% at 78% 65%, rgba(230, 228, 255, 0.3), transparent 70%); }
+  @keyframes fog { from { transform: translateX(-18%); } to { transform: translateX(18%); } }
+  @media (prefers-reduced-motion: reduce) { .hero__fog { animation: none; } }
+  .hero { touch-action: pan-y; cursor: grab; }
+  .hero.is-dragging { cursor: grabbing; user-select: none; }
+  .hero__track { display: flex; width: 100%; height: 100%; will-change: transform; }
+  .hero__tile { flex: 0 0 100%; height: 100%; margin-right: -1px; }
+  .hero__tile .hero__background { animation: none; }
+</style>
+
+<script>
+  import { initMountains } from '../../scripts/mountains';
+  initMountains();
+</script>

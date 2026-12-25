@@ -1,0 +1,61 @@
+---
+import { COPY, type Locale } from '../data/site';
+
+interface Props {
+  lang: Locale;
+}
+
+const t = COPY[Astro.props.lang].viewer;
+---
+
+<dialog class="viewer" data-project-viewer aria-labelledby="viewer-title">
+  <div class="viewer__bar">
+    <span id="viewer-title" data-viewer-title></span>
+    <button type="button" data-viewer-close aria-label={t.close}>✕</button>
+  </div>
+  <div class="viewer__stage">
+    <iframe data-viewer-frame title={t.iframeTitle} sandbox="allow-scripts"></iframe>
+  </div>
+</dialog>
+
+<style>
+  .viewer { width: min(920px, 92vw); height: min(640px, 76svh); margin: auto; padding: 0; border: 1px solid rgba(222, 214, 255, 0.35); border-radius: 16px; overflow: hidden; background: #0d1024; color: #fff; }
+  .viewer[open] { display: flex; flex-direction: column; }
+  .viewer::backdrop { background: rgba(3, 5, 14, 0.72); backdrop-filter: blur(6px); }
+  .viewer__bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 16px; }
+  .viewer__bar button { width: 40px; height: 40px; border: 0; background: none; color: inherit; font-size: 1.1rem; cursor: pointer; }
+  .viewer__stage { position: relative; flex: 1; overflow: hidden; background: #fff; }
+  iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-project-viewer]')!;
+  const frame = dialog.querySelector<HTMLIFrameElement>('[data-viewer-frame]')!;
+  const stage = frame.parentElement!;
+
+  // На широком экране сайт показывается как настольный (1280px), уменьшенный под окошко
+  function fit(): void {
+    if (!dialog.open) return;
+    const scale = window.innerWidth > 700 ? stage.clientWidth / 1280 : 1;
+    frame.style.width = `${stage.clientWidth / scale}px`;
+    frame.style.height = `${stage.clientHeight / scale}px`;
+    frame.style.transform = `scale(${scale})`;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-href]').forEach((slide) => {
+    slide.addEventListener('click', () => {
+      dialog.querySelector('[data-viewer-title]')!.textContent = slide.dataset.title ?? '';
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+      fit();
+      frame.src = slide.dataset.href ?? '';
+    });
+  });
+  dialog.querySelector('[data-viewer-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  dialog.addEventListener('close', () => {
+    frame.removeAttribute('src');
+    document.body.style.overflow = '';
+  });
+  window.addEventListener('resize', fit);
+</script>

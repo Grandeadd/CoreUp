@@ -1,0 +1,654 @@
+---
+import { CONTACTS, COPY, type Locale } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = COPY[lang];
+const t = copy.contact;
+const f = t.form;
+
+const directLinks = [
+  {
+    label: t.phoneLabel,
+    value: CONTACTS.phoneDisplay,
+    href: CONTACTS.phoneHref,
+    external: false,
+  },
+  {
+    label: t.whatsappLabel,
+    value: CONTACTS.phoneDisplay,
+    href: CONTACTS.whatsapp,
+    external: true,
+  },
+  {
+    label: t.telegramLabel,
+    value: CONTACTS.telegramDisplay,
+    href: CONTACTS.telegram,
+    external: true,
+  },
+  {
+    label: t.vkLabel,
+    value: CONTACTS.vkDisplay,
+    href: CONTACTS.vk,
+    external: true,
+  },
+];
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact__ambient" aria-hidden="true"></div>
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+      <h2 class="contact__title" id="contact-title" data-reveal>{t.title}</h2>
+
+      <div class="contact__direct" data-reveal style="--reveal-delay:140ms">
+        <p class="contact__direct-title">{t.directTitle}</p>
+        <ul class="contact__links">
+          {
+            directLinks.map((link) => (
+              <li>
+                <a
+                  class="contact-link"
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                >
+                  <span class="contact-link__label">{link.label}</span>
+                  <span class="contact-link__value">{link.value}</span>
+                  <span class="contact-link__arrow">
+                    <Icon name="arrowUpRight" size={17} />
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="contact__panel" data-reveal style="--reveal-delay:160ms">
+      <form class="contact-form" id="contact-form" data-contact-form novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="cf-name">{f.nameLabel}</label>
+            <input
+              class="form-control"
+              id="cf-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              placeholder={f.namePlaceholder}
+              required
+              aria-describedby="cf-name-error"
+            />
+            <p class="form-error" id="cf-name-error" data-error-for="name" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="cf-direction">{f.directionLabel}</label>
+            <div class="select-wrap">
+              <select
+                class="form-control"
+                id="cf-direction"
+                name="direction"
+                required
+                aria-describedby="cf-direction-error"
+              >
+                <option value="" disabled selected>{f.directionPlaceholder}</option>
+                {copy.services.items.map((service) => <option value={service.id}>{service.title}</option>)}
+                <option value="other">{f.otherOption}</option>
+              </select>
+            </div>
+            <p
+              class="form-error"
+              id="cf-direction-error"
+              data-error-for="direction"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cf-task">{f.taskLabel}</label>
+          <textarea
+            class="form-control form-control--textarea"
+            id="cf-task"
+            name="task"
+            rows="4"
+            maxlength="1500"
+            placeholder={f.taskPlaceholder}
+            required
+            aria-describedby="cf-task-error"></textarea>
+          <p class="form-error" id="cf-task-error" data-error-for="task" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="cf-result">
+            {f.resultLabel}
+            <span class="form-optional">{f.resultOptional}</span>
+          </label>
+          <textarea
+            class="form-control form-control--short"
+            id="cf-result"
+            name="result"
+            rows="3"
+            maxlength="600"
+            placeholder={f.resultPlaceholder}></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="cf-link">
+            {f.linkLabel}
+            <span class="form-optional">{f.linkOptional}</span>
+          </label>
+          <input
+            class="form-control"
+            id="cf-link"
+            name="link"
+            type="url"
+            inputmode="url"
+            maxlength="500"
+            placeholder={f.linkPlaceholder}
+            aria-describedby="cf-link-error"
+          />
+          <p class="form-error" id="cf-link-error" data-error-for="link" aria-live="polite"></p>
+        </div>
+
+        <div class="form-preview">
+          <div class="form-preview__head">
+            <span>{f.previewLabel}</span>
+            <span class="form-preview__mark" aria-hidden="true"></span>
+          </div>
+          <pre
+            class="form-preview__text is-empty"
+            id="contact-preview"
+            data-form-preview
+            tabindex="0"
+          ></pre>
+        </div>
+
+        <div class="channel-group" role="group" aria-label={f.sendLabel}>
+          <button class="channel-btn" type="button" data-channel="whatsapp">
+            <span>{f.buttons.whatsapp}</span>
+            <Icon name="arrowUpRight" size={15} />
+          </button>
+          <button class="channel-btn" type="button" data-channel="telegram">
+            <span>{f.buttons.telegram}</span>
+            <Icon name="arrowUpRight" size={15} />
+          </button>
+          <button class="channel-btn" type="button" data-channel="vk">
+            <span>{f.buttons.vk}</span>
+            <Icon name="arrowUpRight" size={15} />
+          </button>
+        </div>
+
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: clip;
+    background:
+      radial-gradient(40% 50% at 100% 12%, rgba(207, 197, 255, 0.6), transparent 74%),
+      linear-gradient(180deg, var(--paper) 0%, #efebfc 56%, #ede8fb 100%);
+    color: var(--ink);
+    isolation: isolate;
+  }
+
+  .contact__ambient {
+    position: absolute;
+    z-index: -1;
+    right: -9%;
+    bottom: 8%;
+    width: min(44vw, 620px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(101, 72, 255, 0.13), transparent 68%);
+    pointer-events: none;
+  }
+
+  .contact__grid {
+    display: grid;
+    align-items: start;
+    column-gap: clamp(36px, 6.5vw, 104px);
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  }
+
+  .contact__info {
+    position: sticky;
+    top: 118px;
+  }
+
+  .contact__title {
+    max-width: 10ch;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.65rem, 5vw, 5.15rem);
+    font-weight: 620;
+    letter-spacing: -0.06em;
+    line-height: 1.01;
+    text-wrap: balance;
+  }
+
+  .contact__direct {
+    margin-top: clamp(36px, 5vw, 62px);
+  }
+
+  .contact__direct-title {
+    margin-bottom: 12px;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .contact__links {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .contact-link {
+    display: grid;
+    align-items: center;
+    column-gap: 14px;
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    transition: color var(--dur-fast) ease;
+  }
+
+  .contact-link__label {
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .contact-link__value {
+    overflow-wrap: anywhere;
+    font-size: clamp(0.96rem, 0.91rem + 0.18vw, 1.08rem);
+    font-weight: 550;
+    letter-spacing: -0.01em;
+  }
+
+  .contact-link__arrow {
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    color: var(--ink-soft);
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  .contact-link:hover .contact-link__value {
+    color: var(--violet);
+  }
+
+  .contact-link:hover .contact-link__arrow {
+    border-color: var(--violet);
+    background: var(--violet);
+    color: var(--white);
+    transform: translate(1px, -1px);
+  }
+
+  .contact__panel {
+    position: relative;
+    padding: clamp(22px, 3.1vw, 44px);
+    border: 1px solid rgba(17, 19, 38, 0.1);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 30px 90px rgba(47, 39, 116, 0.12);
+  }
+
+  .contact__panel::before {
+    position: absolute;
+    top: -1px;
+    left: clamp(24px, 3.2vw, 44px);
+    width: 78px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, var(--violet), var(--lavender));
+    content: '';
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 18px;
+  }
+
+  .form-grid {
+    display: grid;
+    column-gap: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 18px;
+  }
+
+  .form-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .form-field label {
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+
+  .form-optional {
+    margin-left: 6px;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 450;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .form-control {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid rgba(17, 19, 38, 0.17);
+    border-radius: 11px;
+    background: #fbfaf7;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.94rem;
+    line-height: 1.45;
+    transition:
+      border-color var(--dur-fast) ease,
+      background-color var(--dur-fast) ease,
+      box-shadow var(--dur-fast) ease;
+  }
+
+  .form-control::placeholder {
+    color: rgba(17, 19, 38, 0.4);
+    opacity: 1;
+  }
+
+  .form-control:hover {
+    border-color: rgba(17, 19, 38, 0.3);
+  }
+
+  .form-control:focus {
+    border-color: var(--violet);
+    outline: none;
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(101, 72, 255, 0.13);
+  }
+
+  .form-control[aria-invalid='true'] {
+    border-color: #a72547;
+    background: #fff9fa;
+  }
+
+  .form-control[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 3px rgba(167, 37, 71, 0.1);
+  }
+
+  .form-control--textarea {
+    min-height: 118px;
+    resize: vertical;
+  }
+
+  .form-control--short {
+    min-height: 86px;
+    resize: vertical;
+  }
+
+  .select-wrap {
+    position: relative;
+  }
+
+  .select-wrap select {
+    width: 100%;
+    padding-right: 38px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .select-wrap::after {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--ink-soft);
+    border-bottom: 1.5px solid var(--ink-soft);
+    content: '';
+    pointer-events: none;
+    transform: translateY(-70%) rotate(45deg);
+  }
+
+  .form-error {
+    min-height: 0;
+    color: #9b1e40;
+    font-size: 0.77rem;
+    line-height: 1.4;
+  }
+
+  .form-error:not(:empty) {
+    margin-top: -1px;
+  }
+
+  .form-preview {
+    margin-top: 4px;
+    padding: 14px 16px 15px;
+    border-radius: 15px;
+    background:
+      radial-gradient(100% 100% at 100% 0%, rgba(101, 72, 255, 0.24), transparent 60%),
+      var(--navy);
+    color: var(--text-on-dark);
+  }
+
+  .form-preview__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: var(--lavender);
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .form-preview__mark {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--violet-bright);
+  }
+
+  .form-preview__text {
+    max-height: 172px;
+    overflow: auto;
+    margin: 0;
+    color: #f8f5ff;
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .form-preview__text.is-empty {
+    color: rgba(247, 245, 255, 0.47);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1.55;
+  }
+
+  .form-preview__text::selection {
+    background: var(--lavender);
+    color: var(--navy);
+  }
+
+  .channel-group {
+    display: grid;
+    gap: 9px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .channel-btn {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 13px;
+    border: 1px solid rgba(17, 19, 38, 0.21);
+    border-radius: 11px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.83rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  .channel-btn svg {
+    flex: none;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .channel-btn:hover {
+    border-color: var(--violet);
+    background: var(--violet);
+    color: var(--white);
+  }
+
+  .channel-btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .channel-btn:active {
+    transform: translateY(1px);
+  }
+
+  .form-status {
+    min-height: 1.4em;
+    margin-top: -4px;
+    color: var(--violet);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .form-status.is-error {
+    color: #9b1e40;
+  }
+
+  @media (max-width: 980px) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 38px;
+    }
+
+    .contact__info {
+      position: static;
+    }
+
+    .contact__title {
+      max-width: 14ch;
+    }
+
+    .contact__direct {
+      margin-top: 34px;
+    }
+
+    .contact__links {
+      max-width: 36rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .contact__panel {
+      padding: 22px 16px 20px;
+      border-radius: 22px;
+    }
+
+    .form-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact__title {
+      font-size: clamp(2.55rem, 11.5vw, 3.8rem);
+    }
+
+    .contact-link {
+      column-gap: 10px;
+      grid-template-columns: 4.3rem minmax(0, 1fr) auto;
+    }
+
+    .contact-link__label {
+      font-size: 0.56rem;
+    }
+
+    .contact-link__value {
+      font-size: 0.97rem;
+    }
+
+    .form-control {
+      min-height: 48px;
+    }
+
+    .channel-btn {
+      min-height: 48px;
+      gap: 4px;
+      padding: 10px 9px;
+      font-size: 0.77rem;
+    }
+
+    .form-preview {
+      padding: 13px;
+    }
+
+  }
+
+  @media (max-width: 360px) {
+    .channel-group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-link {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .contact-link__label {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  import { initContactForm } from '../../scripts/contact-form';
+  initContactForm();
+</script>
